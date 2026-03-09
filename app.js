@@ -92,10 +92,24 @@ const categoryLabels = {
   sustainability: "Sustainability"
 };
 
+const trackingKeys = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_term",
+  "utm_content",
+  "gclid",
+  "fbclid",
+  "msclkid"
+];
+
 const productGrid = document.querySelector("#product-grid");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const demoForm = document.querySelector("#demo-form");
 const formSuccess = document.querySelector("#form-success");
+const formError = document.querySelector("#form-error");
+const submitButton = demoForm ? demoForm.querySelector("button[type='submit']") : null;
+let revealObserver = null;
 
 function renderProducts(filter) {
   if (!productGrid) {
@@ -140,10 +154,13 @@ filterButtons.forEach((button) => {
   });
 });
 
-function observeReveals() {
-  const revealNodes = document.querySelectorAll("[data-reveal]");
-  const observer = new IntersectionObserver(
-    (entries) => {
+function getRevealObserver() {
+  if (revealObserver || !("IntersectionObserver" in window)) {
+    return revealObserver;
+  }
+
+  revealObserver = new IntersectionObserver(
+    (entries, observer) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-visible");
@@ -151,19 +168,146 @@ function observeReveals() {
         }
       });
     },
-    { threshold: 0.2 }
+    { threshold: 0.18 }
   );
 
-  revealNodes.forEach((node) => observer.observe(node));
+  return revealObserver;
 }
 
-if (demoForm && formSuccess) {
-  demoForm.addEventListener("submit", (event) => {
+function observeReveals() {
+  const revealNodes = document.querySelectorAll("[data-reveal]");
+  const observer = getRevealObserver();
+
+  revealNodes.forEach((node) => {
+    if (node.dataset.observed === "1") {
+      return;
+    }
+
+    node.dataset.observed = "1";
+    if (observer) {
+      observer.observe(node);
+      return;
+    }
+
+    node.classList.add("is-visible");
+  });
+}
+
+function getStoredValue(key) {
+  try {
+    return sessionStorage.getItem(`lead_${key}`) || "";
+  } catch (error) {
+    return "";
+  }
+}
+
+function setStoredValue(key, value) {
+  try {
+    sessionStorage.setItem(`lead_${key}`, value);
+  } catch (error) {
+    return;
+  }
+}
+
+function collectAttribution() {
+  const params = new URLSearchParams(window.location.search);
+  const attribution = {};
+
+  trackingKeys.forEach((key) => {
+    const urlValue = params.get(key);
+    if (urlValue) {
+      attribution[key] = urlValue;
+      setStoredValue(key, urlValue);
+      return;
+    }
+
+    attribution[key] = getStoredValue(key);
+  });
+
+  const landingPageKey = "landing_page";
+  const firstLanding = getStoredValue(landingPageKey);
+  attribution.landing_page = firstLanding || window.location.href;
+  if (!firstLanding) {
+    setStoredValue(landingPageKey, window.location.href);
+  }
+
+  attribution.referrer = document.referrer || "";
+  return attribution;
+}
+
+function hydrateAttributionFields() {
+  if (!demoForm) {
+    return;
+  }
+
+  const attribution = collectAttribution();
+  Object.entries(attribution).forEach(([key, value]) => {
+    const input = demoForm.querySelector(`input[name="${key}"]`);
+    if (input) {
+      input.value = value;
+    }
+  });
+}
+
+function toPlainObject(formData) {
+  const payload = {};
+  formData.forEach((value, key) => {
+    payload[key] = typeof value === "string" ? value.trim() : value;
+  });
+  payload.page_title = document.title;
+  payload.page_path = window.location.pathname;
+  return payload;
+}
+
+async function submitLead(payload) {
+  const response = await fetch("/api/demo-request", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload)
+  });
+
+  const responseBody = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const message = responseBody && responseBody.error
+      ? responseBody.error
+      : "We could not submit your request right now.";
+    throw new Error(message);
+  }
+
+  return responseBody;
+}
+
+if (demoForm && formSuccess && formError) {
+  hydrateAttributionFields();
+
+  demoForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const formData = new FormData(demoForm);
-    const name = formData.get("name");
-    formSuccess.textContent = `Thanks, ${name}. Your request has been captured for follow-up.`;
-    demoForm.reset();
+    formSuccess.textContent = "";
+    formError.textContent = "";
+
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting...";
+    }
+
+    try {
+      const formData = new FormData(demoForm);
+      const payload = toPlainObject(formData);
+      const result = await submitLead(payload);
+      const firstName = payload.first_name || "there";
+      formSuccess.textContent = result.message || `Thanks, ${firstName}. Your request was sent to the team.`;
+      demoForm.reset();
+      hydrateAttributionFields();
+    } catch (error) {
+      formError.textContent = error.message || "Submission failed. Please email support@interpretive.com.";
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Request";
+      }
+    }
   });
 }
 

@@ -8,6 +8,7 @@ It is ready for GitHub commit/push and Vercel deployment.
 - `index.html` - full marketing page structure and content
 - `styles.css` - visual system, responsive layout, animation states
 - `app.js` - product catalog rendering, filters, reveal animation, form behavior
+- `api/demo-request.js` - serverless lead endpoint for Sugar Market and Sugar CRM routing
 - `vercel.json` - static hosting configuration and basic security headers
 
 ## Local Preview
@@ -19,6 +20,25 @@ python -m http.server 8000
 ```
 
 Then visit `http://localhost:8000`.
+
+## Sugar Market and Sugar CRM Integration
+
+The demo form now submits to `/api/demo-request` and can forward leads to one or both downstream systems.
+
+Set the following environment variables in Vercel Project Settings:
+
+- `SUGAR_MARKET_ENDPOINT` - HTTPS endpoint to receive lead payloads in Sugar Market flow
+- `SUGAR_MARKET_BEARER_TOKEN` - optional bearer token for Sugar Market endpoint auth
+- `SUGAR_MARKET_AUTH_HEADER` - optional auth header name (default: `Authorization`)
+- `SUGARCRM_ENDPOINT` - HTTPS endpoint to receive lead payloads in Sugar CRM flow
+- `SUGARCRM_BEARER_TOKEN` - optional bearer token for Sugar CRM endpoint auth
+- `SUGARCRM_AUTH_HEADER` - optional auth header name (default: `Authorization`)
+
+Notes:
+
+- At least one of `SUGAR_MARKET_ENDPOINT` or `SUGARCRM_ENDPOINT` must be set.
+- The API route sends a JSON envelope with `source`, `submitted_at`, `lead`, and `meta`.
+- UTM and click IDs are captured client-side and included in each lead payload.
 
 ## Commit to GitHub
 
@@ -51,5 +71,5 @@ vercel --prod
 
 ## Notes
 
-- Demo form currently runs as a front-end prototype and does not submit to a backend endpoint.
+- Demo form posts through a serverless backend endpoint and can route into Sugar platforms.
 - Replace placeholder instructor quotes with approved customer references before production launch.

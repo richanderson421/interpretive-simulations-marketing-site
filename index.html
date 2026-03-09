@@ -302,17 +302,31 @@
           </p>
         </div>
         <form class="demo-form" id="demo-form" data-reveal>
-          <label>
-            Name
-            <input name="name" type="text" required>
-          </label>
+          <div class="field-row">
+            <label>
+              First name
+              <input name="first_name" type="text" autocomplete="given-name" required>
+            </label>
+            <label>
+              Last name
+              <input name="last_name" type="text" autocomplete="family-name" required>
+            </label>
+          </div>
           <label>
             Work email
-            <input name="email" type="email" required>
+            <input name="email" type="email" autocomplete="email" required>
           </label>
           <label>
             Organization
-            <input name="organization" type="text" required>
+            <input name="organization" type="text" autocomplete="organization" required>
+          </label>
+          <label>
+            Job title
+            <input name="job_title" type="text" autocomplete="organization-title">
+          </label>
+          <label>
+            Phone (optional)
+            <input name="phone" type="tel" autocomplete="tel">
           </label>
           <label>
             Course focus
@@ -328,8 +342,19 @@
             Notes
             <textarea name="notes" rows="4" placeholder="Share class size, level, and semester timing."></textarea>
           </label>
+          <input name="utm_source" type="hidden">
+          <input name="utm_medium" type="hidden">
+          <input name="utm_campaign" type="hidden">
+          <input name="utm_term" type="hidden">
+          <input name="utm_content" type="hidden">
+          <input name="gclid" type="hidden">
+          <input name="fbclid" type="hidden">
+          <input name="msclkid" type="hidden">
+          <input name="landing_page" type="hidden">
+          <input name="referrer" type="hidden">
           <button type="submit" class="btn btn-solid">Submit Request</button>
-          <p class="form-note">This demo form is wired for front-end prototype use.</p>
+          <p class="form-note">Submissions are routed through a secure API endpoint and can be forwarded into Sugar Market and Sugar CRM.</p>
+          <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
           <p class="form-success" id="form-success" role="status" aria-live="polite"></p>
         </form>
       </div>
