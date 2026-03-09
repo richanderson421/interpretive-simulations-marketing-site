@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interpretive Simulations | Real-World Business Learning</title>
+  <meta name="description" content="Market-leading business simulations for management, marketing, strategy, and sustainability courses. Launch quickly, integrate with your LMS, and engage students through practical decision making.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top">Interpretive Simulations</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#platform">Platform</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#demo">Request Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow">Built for higher education instructors</p>
+          <h1>Teach better business decisions, not just business theory.</h1>
+          <p class="lead">
+            Interpretive simulations place student teams inside realistic business scenarios across management,
+            marketing, strategy, and sustainability courses. You get better classroom engagement, clearer assessment,
+            and operational support that keeps faculty focused on teaching.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-solid" href="#demo">Request Demo Access</a>
+            <a class="btn btn-ghost" href="#portfolio">Explore Simulations</a>
+          </div>
+          <ul class="hero-points">
+            <li>Same-business-day setup</li>
+            <li>LMS LTI 1.3 integration</li>
+            <li>Student support response within 24 hours</li>
+          </ul>
+        </div>
+
+        <aside class="proof-panel" data-reveal>
+          <h2>Trusted around the world</h2>
+          <div class="stats-grid" aria-label="Interpretive adoption metrics">
+            <div class="stat">
+              <strong>93</strong>
+              <span>countries</span>
+            </div>
+            <div class="stat">
+              <strong>1,776</strong>
+              <span>schools</span>
+            </div>
+            <div class="stat">
+              <strong>8,766</strong>
+              <span>instructors</span>
+            </div>
+            <div class="stat">
+              <strong>1,200,000+</strong>
+              <span>students</span>
+            </div>
+          </div>
+          <p class="proof-note">
+            Used by faculty at institutions including Duke, Cornell, Purdue, Michigan, and Northwestern.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="logos" data-reveal>
+      <div class="container logo-strip" aria-label="Sample schools">
+        <span>Duke</span>
+        <span>Cornell</span>
+        <span>Purdue</span>
+        <span>University of Michigan</span>
+        <span>Northwestern</span>
+        <span>Boston University</span>
+        <span>Indiana University</span>
+      </div>
+    </section>
+
+    <section class="section why">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Outcomes first</p>
+          <h2>A marketing site built around instructor buying priorities.</h2>
+          <p>
+            This version leads with measurable classroom outcomes, implementation clarity, and clear simulation selection
+            paths so faculty can quickly find the right fit for their course.
+          </p>
+        </header>
+        <div class="value-grid">
+          <article class="value-card" data-reveal>
+            <h3>Engagement that lasts all term</h3>
+            <p>Students manage full decision cycles, respond to market feedback, and compete in teams.</p>
+          </article>
+          <article class="value-card" data-reveal>
+            <h3>Practical skill transfer</h3>
+            <p>Learners apply planning, analytics, pricing, operations, and leadership concepts in context.</p>
+          </article>
+          <article class="value-card" data-reveal>
+            <h3>Faster faculty adoption</h3>
+            <p>Dedicated customer relationship managers and first-time instructor onboarding reduce setup risk.</p>
+          </article>
+          <article class="value-card" data-reveal>
+            <h3>Operational confidence</h3>
+            <p>LMS single sign-on, roster sync, and grade passback keep admin overhead low.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section portfolio" id="portfolio">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Simulation portfolio</p>
+          <h2>Filter by course area and pick the right product fast.</h2>
+        </header>
+        <div class="filter-row" role="toolbar" aria-label="Filter simulation categories" data-reveal>
+          <button class="filter-btn is-active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="management" type="button">Management</button>
+          <button class="filter-btn" data-filter="marketing" type="button">Marketing</button>
+          <button class="filter-btn" data-filter="strategy" type="button">Strategy</button>
+          <button class="filter-btn" data-filter="sustainability" type="button">Sustainability</button>
+        </div>
+        <div id="product-grid" class="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section implementation">
+      <div class="container impl-grid">
+        <div data-reveal>
+          <p class="eyebrow">Implementation journey</p>
+          <h2>From first demo to a live class in four steps.</h2>
+          <ol class="timeline">
+            <li>
+              <h3>1. Demo and course fit</h3>
+              <p>Review sample games, instructor resources, and simulation scenarios for your specific class.</p>
+            </li>
+            <li>
+              <h3>2. Course setup</h3>
+              <p>Submit class details, select settings, and launch quickly with same-business-day setup support.</p>
+            </li>
+            <li>
+              <h3>3. LMS and grading workflow</h3>
+              <p>Connect via LTI 1.3 for streamlined access, roster sync, and gradebook passback.</p>
+            </li>
+            <li>
+              <h3>4. Term-long support</h3>
+              <p>Faculty and students receive fast support while your CRM helps with best-practice decisions.</p>
+            </li>
+          </ol>
+        </div>
+        <aside class="support-card" data-reveal>
+          <h3>Support coverage</h3>
+          <p>Direct support hours (US Eastern Time): Monday-Friday, 8:00 am-6:00 pm.</p>
+          <p>Online email support hours:</p>
+          <ul>
+            <li>Monday-Thursday: 8:00 am-10:00 pm</li>
+            <li>Friday: 8:00 am-6:00 pm</li>
+            <li>Saturday: 9:00 am-3:00 pm</li>
+            <li>Sunday: 1:00 pm-3:00 pm</li>
+          </ul>
+          <a class="text-link" href="#demo">Talk to the team</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section platform" id="platform">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Platform capabilities</p>
+          <h2>Everything needed to run simulations at scale.</h2>
+        </header>
+        <div class="feature-grid">
+          <article class="feature-card" data-reveal>
+            <h3>LMS integration</h3>
+            <p>Single sign-on, roster sync, and grade passback through LTI 1.3.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <h3>Assignments and quizzes</h3>
+            <p>Built-in coursework and scorecards to evaluate concept mastery and decision quality.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <h3>Decision rationale</h3>
+            <p>Students can document why they made each choice and connect strategy to outcomes.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <h3>Team chat</h3>
+            <p>Native communication tools help teams coordinate analysis and decision cycles.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <h3>Reports and analytics</h3>
+            <p>Comparative reports for instructors and students to track performance and progress.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <h3>Faculty resources</h3>
+            <p>Student and instructor manuals, tutorials, sample syllabi, and implementation guidance.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section updates">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Product momentum</p>
+          <h2>Recent updates that keep course content current.</h2>
+        </header>
+        <div class="updates-grid">
+          <article class="update-card" data-reveal>
+            <p class="update-date">Fall 2026</p>
+            <h3>Airline v4 release</h3>
+            <p>New version announced for upcoming terms to strengthen strategy instruction scenarios.</p>
+          </article>
+          <article class="update-card" data-reveal>
+            <p class="update-date">2025 update</p>
+            <h3>CountryManager: Latin America scenario</h3>
+            <p>Expanded international marketing coverage for regional market entry and scaling decisions.</p>
+          </article>
+          <article class="update-card" data-reveal>
+            <p class="update-date">Current cycle</p>
+            <h3>The Green Business Lab enhancements</h3>
+            <p>Updated leadership decisions, stakeholder perspectives, and grading transparency.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing" id="pricing">
+      <div class="container pricing-grid">
+        <div class="price-panel" data-reveal>
+          <p class="eyebrow">Commercial clarity</p>
+          <h2>Simple academic pricing.</h2>
+          <p class="price-range">$29.95-$49.95 USD per user</p>
+          <p>
+            Pricing depends on simulation selection and implementation setup. Request a demo for a course-specific recommendation.
+          </p>
+          <a class="btn btn-solid" href="#demo">Get Course-Specific Pricing</a>
+        </div>
+        <div class="faq-panel" data-reveal>
+          <h3>Frequently asked questions</h3>
+          <details>
+            <summary>How quickly can my class be set up?</summary>
+            <p>Most simulations can be configured within the same business day after course details are submitted.</p>
+          </details>
+          <details>
+            <summary>Can instructors customize simulation settings?</summary>
+            <p>Yes. Instructors can choose scenarios and settings to align with course goals and level.</p>
+          </details>
+          <details>
+            <summary>How is student performance assessed?</summary>
+            <p>Interpretive supports assessment with assignments, quizzes, and weighted simulation scorecards.</p>
+          </details>
+          <details>
+            <summary>Do you support first-time simulation instructors?</summary>
+            <p>Yes. Each faculty user is paired with a dedicated CRM and guided through planning and launch.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonials">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Instructor voice</p>
+          <h2>Why faculty keep renewing.</h2>
+        </header>
+        <div class="testimonial-grid">
+          <blockquote class="quote-card" data-reveal>
+            <p>"Students stay engaged, collaborate deeply, and connect strategy decisions to outcomes."</p>
+            <cite>Marketing faculty user</cite>
+          </blockquote>
+          <blockquote class="quote-card" data-reveal>
+            <p>"Support responsiveness is exceptional and keeps my course running smoothly all term."</p>
+            <cite>Strategic management faculty user</cite>
+          </blockquote>
+          <blockquote class="quote-card" data-reveal>
+            <p>"The simulation helps students integrate finance, operations, and marketing in one decision loop."</p>
+            <cite>Business strategy faculty user</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section demo" id="demo">
+      <div class="container demo-grid">
+        <div class="demo-copy" data-reveal>
+          <p class="eyebrow">Request a demo</p>
+          <h2>See the simulations in action before your next term starts.</h2>
+          <p>
+            Get sample game access, teaching resources, and a focused walkthrough for your class format and learning objectives.
+          </p>
+          <p>
+            Address: 1421 Sachem Place, Suite #2, Charlottesville, VA 22901 USA
+          </p>
+        </div>
+        <form class="demo-form" id="demo-form" data-reveal>
+          <label>
+            Name
+            <input name="name" type="text" required>
+          </label>
+          <label>
+            Work email
+            <input name="email" type="email" required>
+          </label>
+          <label>
+            Organization
+            <input name="organization" type="text" required>
+          </label>
+          <label>
+            Course focus
+            <select name="focus" required>
+              <option value="">Select one</option>
+              <option>Management</option>
+              <option>Marketing</option>
+              <option>Strategy</option>
+              <option>Sustainability</option>
+            </select>
+          </label>
+          <label>
+            Notes
+            <textarea name="notes" rows="4" placeholder="Share class size, level, and semester timing."></textarea>
+          </label>
+          <button type="submit" class="btn btn-solid">Submit Request</button>
+          <p class="form-note">This demo form is wired for front-end prototype use.</p>
+          <p class="form-success" id="form-success" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>Interpretive Simulations marketing prototype</p>
+      <p><a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>
